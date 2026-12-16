@@ -11,6 +11,7 @@ Source0:	https://lttng.org/files/lttng-tools/%{name}-%{version}.tar.bz2
 Source1:	lttng-sessiond.service
 Source2:	lttng-tools.sysusers.conf
 BuildRequires:	make
+BuildRequires:	gnu-config
 BuildRequires:	swig
 BuildRequires:	python-devel
 BuildRequires:	pkgconfig(popt)

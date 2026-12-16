@@ -32,7 +32,7 @@ interface for the LTTng kernel and userspace tracers.
 %package -n %mklibname -d lttng-ctl
 Summary:	Development files for the LTTng control library
 Group:		Development/C
-Requires:	%mklibname lttng-ctl = %{EVRD}
+Requires:	%{mklibname lttng-ctl} = %{EVRD}
 Provides:	lttng-tools-devel = %{EVRD}
 
 %description -n %mklibname -d lttng-ctl

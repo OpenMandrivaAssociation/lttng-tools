@@ -54,7 +54,7 @@ Python bindings for the LTTng control library.
 # RPM LDFLAGS include --no-undefined. The SWIG module references
 # libpython symbols that the interpreter normally provides at load time.
 python_libs=$(python-config --ldflags --embed)
-sed -i "s|libcommon-gpl\.la|& ${python_libs}|" extras/bindings/swig/python/Makefile.in
+sed -i "s|^_lttng_la_LDFLAGS = -module|& ${python_libs}|" extras/bindings/swig/python/Makefile.in
 %configure \
 	--disable-static \
 	--disable-tests \

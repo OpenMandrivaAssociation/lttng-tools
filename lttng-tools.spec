@@ -51,6 +51,10 @@ Python bindings for the LTTng control library.
 
 %build
 # The test suite needs babeltrace and is not run in the package build.
+# RPM LDFLAGS include --no-undefined. The SWIG module references
+# libpython symbols that the interpreter normally provides at load time.
+python_libs=$(python-config --ldflags --embed)
+sed -i "s|libcommon-gpl\.la|& ${python_libs}|" extras/bindings/swig/python/Makefile.in
 %configure \
 	--disable-static \
 	--disable-tests \
